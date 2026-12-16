@@ -5,51 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سياسة الخصوصية — تطبيق حساباتي | Privacy Policy — Hisabati</title>
 <meta name="description" content="سياسة خصوصية تطبيق حساباتي (Hisabati) — Privacy Policy for the Hisabati accounting app by Thabit Algodai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0b5394;--green:#1f6f43;--bg:#f4f7fa;--card:#ffffff;--text:#1c2733;--muted:#5b6b7a;--border:#dde5ec}
+:root{
+  --navy:#1a2b4c;--blue:#008dcd;--blue-d:#0b5394;--purple:#764ba2;--gold:#d4af37;
+  --bg:#f3f6fb;--card:#ffffff;--text:#1a1d26;--muted:#5b6b7a;--border:#e2e8f0;
+  --shadow:0 6px 24px rgba(26,43,76,.08);--radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1420;--card:#16202f;--text:#e8eef5;--muted:#9db0c3;--border:#26364a;
+        --shadow:0 6px 24px rgba(0,0,0,.35)}
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;line-height:1.9}
-header{background:linear-gradient(135deg,#0b5394,#1f6f43);color:#fff;padding:36px 20px 28px;text-align:center}
-header h1{margin:0 0 6px;font-size:1.9rem}
-header p{margin:2px 0;opacity:.92}
-.langbar{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;text-align:center;z-index:10}
-.langbar button{font:inherit;font-weight:700;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 22px;margin:0 4px;cursor:pointer}
-.langbar button.active{background:var(--blue);color:#fff}
-main{max-width:860px;margin:24px auto 48px;padding:0 16px}
-section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 24px;margin-bottom:16px}
-h2{color:var(--blue);font-size:1.25rem;margin:4px 0 10px}
-h3{color:var(--green);font-size:1.05rem;margin:16px 0 6px}
-p{margin:6px 0}
-ul{margin:6px 0;padding-inline-start:22px}
-li{margin:4px 0}
-a{color:var(--blue)}
-footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem}
-.hidden{display:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  line-height:1.95;font-size:17px}
+a{color:var(--blue-d)}
+@media (prefers-color-scheme:dark){a{color:#5ec2ee}}
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);
+  border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:var(--shadow)}
+.logo svg{width:22px;height:22px}
+.spacer{flex:1}
+.lang{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-weight:700;font-size:.95rem;border:0;background:transparent;color:var(--muted);
+  border-radius:999px;padding:5px 18px;cursor:pointer;transition:.2s}
+.lang button.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
+/* Hero */
+.hero{color:#fff;text-align:center;padding:64px 20px 56px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#12233f 0%,var(--navy) 35%,var(--blue-d) 70%,var(--purple) 130%)}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .badge{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:3px 16px;font-size:.9rem;background:rgba(255,255,255,.1)}
+.hero h1{margin:16px 0 8px;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.35}
+.hero p.sub{margin:0 auto;max-width:640px;opacity:.92}
+.chips{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:5px 16px;font-size:.92rem}
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-52px 0 26px;position:relative;z-index:2}
+.hl{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);text-align:center}
+.hl-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));margin-bottom:10px}
+.hl-ic svg{width:26px;height:26px}
+.hl h3{margin:0 0 6px;font-size:1.05rem}
+.hl p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.8}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.toc{position:sticky;top:76px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.toc h3{margin:2px 6px 12px;font-size:1rem;color:var(--muted)}
+.toc a{display:block;color:var(--text);text-decoration:none;padding:7px 10px;border-radius:10px;
+  font-size:.97rem;line-height:1.6;transition:.15s}
+.toc a:hover{background:var(--bg)}
+.toc a.active{background:linear-gradient(135deg,rgba(0,141,205,.14),rgba(118,75,162,.14));
+  color:var(--blue-d);font-weight:700}
+@media (prefers-color-scheme:dark){.toc a.active{color:#5ec2ee}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 30px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.card h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:1.35rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){.card h2{color:#cfe3f5}}
+.sec-ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;
+  color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.sec-ic svg{width:22px;height:22px}
+.card h3{color:var(--blue-d);margin:20px 0 6px;font-size:1.08rem}
+@media (prefers-color-scheme:dark){.card h3{color:#5ec2ee}}
+.card p{margin:8px 0}
+ul.ticks{list-style:none;margin:10px 0;padding:0}
+ul.ticks li{position:relative;padding-inline-start:30px;margin:8px 0}
+ul.ticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:9px;height:9px;
+  border-radius:3px;background:linear-gradient(135deg,var(--blue),var(--purple));transform:rotate(45deg)}
+.card-danger{border:1.5px solid #e0a800;background:linear-gradient(0deg,rgba(212,175,55,.07),rgba(212,175,55,.07)),var(--card)}
+.card-danger .sec-ic{background:linear-gradient(135deg,#c99a3d,#e0a800)}
+footer{text-align:center;color:var(--muted);padding:8px 20px 48px;font-size:.95rem}
+#topBtn{position:fixed;bottom:22px;inset-inline-end:22px;width:48px;height:48px;border-radius:50%;
+  border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));
+  box-shadow:var(--shadow);display:none;place-items:center;z-index:60}
+#topBtn svg{width:22px;height:22px}
+.hidden{display:none!important}
+@media (max-width:900px){
+  .highlights{grid-template-columns:repeat(2,1fr);margin-top:-40px}
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;order:-1}
+  .toc nav{display:flex;flex-wrap:wrap;gap:6px}
+  .toc a{border:1px solid var(--border);padding:5px 12px;font-size:.9rem}
+  .card{padding:22px 20px}
+}
+@media (max-width:520px){.highlights{grid-template-columns:1fr}}
+@media print{
+  .topbar,.toc,#topBtn,.lang{display:none!important}
+  .hero{padding:28px 16px}.layout{grid-template-columns:1fr}
+  .card{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<header>
-<h1 id="t-ar">سياسة الخصوصية — تطبيق حساباتي</h1>
-<h1 id="t-en" class="hidden" dir="ltr">Privacy Policy — Hisabati App</h1>
-<p id="s-ar">المطور: ثابت الذعمري (Thabit Algodai) • تاريخ السريان: 16 ديسمبر 2026</p>
-<p id="s-en" class="hidden" dir="ltr">Developer: Thabit Algodai • Effective date: 16 December 2026</p>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="#"><span class="logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5z"/><path d="M5 4v16"/><path d="M9 9h6M9 13h6"/></svg></span>
+    <span data-lang="ar">حساباتي — سياسة الخصوصية</span>
+    <span data-lang="en" class="hidden">Hisabati — Privacy Policy</span></a>
+  <div class="spacer"></div>
+  <div class="lang">
+    <button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div></div>
+
+<header class="hero">
+  <div data-lang="ar">
+    <span class="badge">تطبيق حساباتي • Hisabati</span>
+    <h1>سياسة الخصوصية</h1>
+    <p class="sub">كيف نجمع بياناتك ونستخدمها ونحميها في تطبيق حساباتي لإدارة الحسابات والمحاسبة لأصحاب الأعمال والمحلات.</p>
+    <div class="chips">
+      <span class="chip">المطور: ثابت الذعمري</span>
+      <span class="chip">تاريخ السريان: 16 ديسمبر 2026</span>
+      <span class="chip" dir="ltr">com.my.book.thabit</span>
+    </div>
+  </div>
+  <div data-lang="en" class="hidden" dir="ltr">
+    <span class="badge">Hisabati App • حساباتي</span>
+    <h1>Privacy Policy</h1>
+    <p class="sub">How we collect, use, and protect your information in Hisabati, the accounting and account-management app for business and shop owners.</p>
+    <div class="chips">
+      <span class="chip">Developer: Thabit Algodai</span>
+      <span class="chip">Effective date: 16 December 2026</span>
+      <span class="chip">com.my.book.thabit</span>
+    </div>
+  </div>
 </header>
-<div class="langbar">
-<button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
-<button id="btn-en" onclick="setLang('en')">English</button>
-</div>
-<main>
-<div id="content-ar" dir="rtl">
-<section><h2>1. مقدمة</h2>
+
+<div class="wrap">
+  <div data-lang="ar"><div class="highlights">
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>لا نبيع بياناتك</h3><p>بياناتك لك، ولا تُباع ولا تُؤجر لأي جهة تسويقية.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><h3>لا إعلانات ولا تتبع</h3><p>بدون إعلانات، وبدون موقع جغرافي، وبدون أدوات تحليلات.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h3>حذف الحساب بيدك</h3><p>احذف حسابك وبياناتك السحابية من داخل التطبيق مباشرة.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h3>نقل مشفر</h3><p>بياناتك تنتقل عبر اتصالات مشفرة إلى خدمات Google Firebase.</p></div>
+</div></div>
+  <div data-lang="en" class="hidden" dir="ltr"><div class="highlights">
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>We never sell your data</h3><p>Your data is yours — never sold or rented for marketing.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><h3>No ads, no tracking</h3><p>No advertising, no location collection, no analytics tools.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h3>Delete your account</h3><p>Delete your account and cloud data directly inside the app.</p></div>
+<div class="hl"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h3>Encrypted in transit</h3><p>Your data travels over encrypted connections to Google Firebase.</p></div>
+</div></div>
+
+  <div class="layout" data-lang="ar">
+    <aside class="toc"><h3>محتويات السياسة</h3><nav><a href="#sec-ar-1" data-toc="sec-ar-1">1. مقدمة</a>
+<a href="#sec-ar-2" data-toc="sec-ar-2">2. البيانات التي نجمعها</a>
+<a href="#sec-ar-3" data-toc="sec-ar-3">3. كيف نستخدم البيانات</a>
+<a href="#sec-ar-4" data-toc="sec-ar-4">4. مشاركة البيانات</a>
+<a href="#sec-ar-5" data-toc="sec-ar-5">5. أذونات التطبيق</a>
+<a href="#sec-ar-6" data-toc="sec-ar-6">6. التخزين والأمان</a>
+<a href="#sec-ar-7" data-toc="sec-ar-7">7. الاحتفاظ بالبيانات وحذف الحساب</a>
+<a href="#sec-ar-8" data-toc="sec-ar-8">8. حقوقك</a>
+<a href="#sec-ar-9" data-toc="sec-ar-9">9. خصوصية الأطفال</a>
+<a href="#sec-ar-10" data-toc="sec-ar-10">10. روابط وخدمات خارجية</a>
+<a href="#sec-ar-11" data-toc="sec-ar-11">11. تغييرات هذه السياسة</a>
+<a href="#sec-ar-12" data-toc="sec-ar-12">12. التواصل معنا</a></nav></aside>
+    <main><section class="card" id="sec-ar-1">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span>1. مقدمة</h2>
 <p>توضح سياسة الخصوصية هذه كيف يجمع تطبيق «حساباتي» (Hisabati) — حزمة com.my.book.thabit — بياناتك ويستخدمها ويحميها. التطبيق من تطوير ثابت الذعمري (Thabit Algodai)، وهو تطبيق محاسبة وإدارة حسابات لأصحاب الأعمال والمحلات، يعمل على أجهزة أندرويد.</p>
 <p>باستخدامك التطبيق وإنشاء حساب فيه، فأنت توافق على ممارسات البيانات الموضحة في هذه السياسة. إذا لم توافق، فلا تستخدم التطبيق.</p>
 </section>
-<section><h2>2. البيانات التي نجمعها</h2>
+<section class="card" id="sec-ar-2">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>2. البيانات التي نجمعها</h2>
 <h3>2.1 بيانات الحساب</h3>
 <p>عند إنشاء حساب أو تسجيل الدخول (عبر حساب Google أو البريد الإلكتروني وكلمة المرور) نجمع: الاسم، والبريد الإلكتروني، وصورة الملف الشخصي إن اخترت إضافتها. تتم إدارة تسجيل الدخول وكلمات المرور عبر خدمة Firebase Authentication من Google، ولا نطّلع نحن على كلمة مرورك ولا نخزنها.</p>
 <h3>2.2 بياناتك المحاسبية</h3>
 <p>البيانات التي تدخلها لإدارة عملك، مثل:</p>
-<ul>
+<ul class="ticks">
 <li>العملاء والموردون: الأسماء وأرقام الهواتف والبيانات التي تدخلها عنهم.</li>
 <li>الفواتير وبنودها، والمنتجات والمخزون وحركاته، والمصروفات، والتصنيفات والعملات.</li>
 <li>التقارير والصور والتوقيعات التي تضيفها داخل التطبيق.</li>
@@ -70,15 +203,16 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <h3>2.9 المساعد الذكي</h3>
 <p>يحتوي التطبيق على مساعد ذكي يعمل كصفحة ويب داخل التطبيق. الرسائل التي تكتبها للمساعد تُرسل إلى خدمة المساعد لمعالجتها وتوليد الردود. لا ترسل عبر المساعد بيانات شخصية أو مالية حساسة. لا تُستخدم محادثات المساعد للإعلانات.</p>
 <h3>2.10 بيانات لا نجمعها</h3>
-<ul>
+<ul class="ticks">
 <li>لا نجمع موقعك الجغرافي.</li>
 <li>لا يحتوي التطبيق على إعلانات ولا يستخدم معرّف الإعلانات.</li>
 <li>لا نستخدم أدوات تحليلات أو تقارير أعطال من أطراف ثالثة لتتبعك.</li>
 <li>لا نبيع بياناتك ولا نؤجرها لأي جهة.</li>
 </ul>
 </section>
-<section><h2>3. كيف نستخدم البيانات</h2>
-<ul>
+<section class="card" id="sec-ar-3">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>3. كيف نستخدم البيانات</h2>
+<ul class="ticks">
 <li>تشغيل حسابك ومزامنة بياناتك المحاسبية بين أجهزتك.</li>
 <li>إدارة اشتراكك وطلبات الاشتراك والتحقق من حالتها.</li>
 <li>إرسال الإشعارات المتعلقة بحسابك واشتراكك وتحديثات التطبيق.</li>
@@ -87,18 +221,20 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <li>تحسين التطبيق وإصلاح الأخطاء.</li>
 </ul>
 </section>
-<section><h2>4. مشاركة البيانات</h2>
+<section class="card" id="sec-ar-4">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span>4. مشاركة البيانات</h2>
 <p>لا نبيع بياناتك الشخصية ولا نشاركها لأغراض تسويقية. تتم مشاركة البيانات فقط في الحالات التالية:</p>
-<ul>
+<ul class="ticks">
 <li>مزودو الخدمة الذين يشغّلون البنية التحتية للتطبيق: خدمات Google Firebase (المصادقة، قاعدة البيانات، الإشعارات، التخزين)، وGoogle Drive عند تفعيلك النسخ الاحتياطي، وخدمة المساعد الذكي لمعالجة رسائلك إليه. تخضع معالجة Google للبيانات لسياسة خصوصية Google.</li>
 <li>أعضاء فريقك الذين تضيفهم بنفسك، في حدود البيانات التي تشاركها معهم.</li>
 <li>إذا طلب القانون ذلك، أو لحماية حقوقنا وحقوق المستخدمين وسلامتهم.</li>
 </ul>
 <p>روابط الدعم داخل التطبيق (مثل واتساب وتيليجرام وماسنجر) تفتح تطبيقات خارجية تخضع لسياسات الخصوصية الخاصة بها.</p>
 </section>
-<section><h2>5. أذونات التطبيق</h2>
+<section class="card" id="sec-ar-5">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span>5. أذونات التطبيق</h2>
 <p>يطلب التطبيق الأذونات التالية، ويمكنك منحها أو سحبها من إعدادات جهازك:</p>
-<ul>
+<ul class="ticks">
 <li>الإنترنت وحالة الشبكة: للمزامنة وتسجيل الدخول والإشعارات.</li>
 <li>الإشعارات: لتنبيهات الحساب والاشتراك والتحديثات.</li>
 <li>الكاميرا: لمسح الباركود والتقاط الصور.</li>
@@ -108,44 +244,65 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <li>الاهتزاز والخدمة الأمامية: لتنبيهات ومهام النسخ الاحتياطي والمزامنة.</li>
 </ul>
 </section>
-<section><h2>6. التخزين والأمان</h2>
+<section class="card" id="sec-ar-6">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span>6. التخزين والأمان</h2>
 <p>تُنقل بياناتك عبر اتصالات مشفرة (TLS) إلى خدمات Google Firebase، ونطبق ضوابط وصول تهدف إلى حصر بيانات كل مستخدم بحسابه. يمكنك أيضاً تفعيل قفل التطبيق برقم سري أو بصمة لحماية بياناتك على الجهاز. مع ذلك، لا توجد وسيلة نقل أو تخزين إلكتروني آمنة بنسبة 100%، وننصحك بحماية حساب Google وبريدك الإلكتروني بكلمة مرور قوية وتحقق بخطوتين.</p>
 </section>
-<section id="delete-account"><h2>7. الاحتفاظ بالبيانات وحذف الحساب</h2>
+<section class="card card-danger" id="sec-ar-7" data-delete-anchor="1">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>7. الاحتفاظ بالبيانات وحذف الحساب</h2>
 <p>نحتفظ ببياناتك ما دام حسابك قائماً وتستخدم التطبيق.</p>
 <p>حذف الحساب من داخل التطبيق: افتح «الملف الشخصي» ثم اختر «حذف الحساب» واتبع الخطوات. سيؤدي ذلك إلى حذف حساب تسجيل الدخول وبياناتك السحابية المرتبطة به (بيانات المستخدم وأجهزته) من خوادمنا.</p>
 <p>إذا لم تستطع الوصول إلى التطبيق، يمكنك طلب حذف حسابك وبياناتك بالتواصل معنا عبر قنوات التواصل في نهاية هذه السياسة، وسنعالج طلبك بعد التحقق من هويتك.</p>
 <p>النسخ الاحتياطية والملفات المحفوظة على جهازك أو في حسابك على Google Drive تبقى تحت سيطرتك، ويمكنك حذفها بنفسك في أي وقت؛ وحذف التطبيق من جهازك يزيل بياناته المحلية.</p>
 <p>قد نحتفظ بسجلات محدودة لفترة إضافية إذا تطلب القانون ذلك أو لأغراض أمنية ومنع إساءة الاستخدام.</p>
 </section>
-<section><h2>8. حقوقك</h2>
+<section class="card" id="sec-ar-8">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span>8. حقوقك</h2>
 <p>لك الحق في الوصول إلى بياناتك وتصحيحها وحذفها، وتصديرها عبر تقارير التطبيق ونسخه الاحتياطية، والاعتراض على معالجة معينة. لممارسة أي من هذه الحقوق، تواصل معنا عبر قنوات التواصل أدناه وسنرد خلال مدة معقولة.</p>
 </section>
-<section><h2>9. خصوصية الأطفال</h2>
+<section class="card" id="sec-ar-9">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span>9. خصوصية الأطفال</h2>
 <p>التطبيق موجه لأصحاب الأعمال والبالغين، وليس موجهاً للأطفال دون 13 عاماً (أو دون السن القانوني في بلدك). لا نجمع عن قصد بيانات من الأطفال؛ وإذا علمت أن طفلاً أنشأ حساباً، فتواصل معنا لحذف بياناته.</p>
 </section>
-<section><h2>10. روابط وخدمات خارجية</h2>
+<section class="card" id="sec-ar-10">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>10. روابط وخدمات خارجية</h2>
 <p>قد يحتوي التطبيق على روابط لخدمات خارجية (مثل واتساب وتيليجرام وماسنجر وGitHub). لا نتحكم في ممارسات الخصوصية لتلك الخدمات، وننصحك بمراجعة سياساتها.</p>
 </section>
-<section><h2>11. تغييرات هذه السياسة</h2>
+<section class="card" id="sec-ar-11">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>11. تغييرات هذه السياسة</h2>
 <p>قد نحدّث سياسة الخصوصية هذه من وقت لآخر. سننشر النسخة المحدثة على هذه الصفحة مع تاريخ سريان جديد، وإذا كانت التغييرات جوهرية فسننبهك داخل التطبيق عند الإمكان. استمرارك في استخدام التطبيق بعد التحديث يعني قبولك السياسة المحدثة.</p>
 </section>
-<section><h2>12. التواصل معنا</h2>
+<section class="card" id="sec-ar-12">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>12. التواصل معنا</h2>
 <p>المطور: ثابت الذعمري (Thabit Algodai).</p>
 <p>للاستفسارات المتعلقة بالخصوصية أو طلبات حذف البيانات، تواصل معنا عبر صفحة المطور على GitHub: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a> أو عبر قنوات الدعم داخل التطبيق.</p>
-</section>
-</div>
-<div id="content-en" dir="ltr" class="hidden">
-<section><h2>1. Introduction</h2>
+</section></main>
+  </div>
+  <div class="layout hidden" data-lang="en" dir="ltr">
+    <aside class="toc"><h3>Contents</h3><nav><a href="#sec-en-1" data-toc="sec-en-1">1. Introduction</a>
+<a href="#sec-en-2" data-toc="sec-en-2">2. Information we collect</a>
+<a href="#sec-en-3" data-toc="sec-en-3">3. How we use information</a>
+<a href="#sec-en-4" data-toc="sec-en-4">4. Sharing information</a>
+<a href="#sec-en-5" data-toc="sec-en-5">5. App permissions</a>
+<a href="#sec-en-6" data-toc="sec-en-6">6. Storage and security</a>
+<a href="#sec-en-7" data-toc="sec-en-7">7. Retention and account deletion</a>
+<a href="#sec-en-8" data-toc="sec-en-8">8. Your rights</a>
+<a href="#sec-en-9" data-toc="sec-en-9">9. Children&#x27;s privacy</a>
+<a href="#sec-en-10" data-toc="sec-en-10">10. External links and services</a>
+<a href="#sec-en-11" data-toc="sec-en-11">11. Changes to this policy</a>
+<a href="#sec-en-12" data-toc="sec-en-12">12. Contact us</a></nav></aside>
+    <main><section class="card" id="sec-en-1">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span>1. Introduction</h2>
 <p>This Privacy Policy explains how the Hisabati app (حساباتي), package com.my.book.thabit, collects, uses, and protects your information. The app is developed by Thabit Algodai and provides accounting and account management for business and shop owners on Android devices.</p>
 <p>By using the app and creating an account, you agree to the data practices described in this policy. If you do not agree, please do not use the app.</p>
 </section>
-<section><h2>2. Information we collect</h2>
+<section class="card" id="sec-en-2">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>2. Information we collect</h2>
 <h3>2.1 Account information</h3>
 <p>When you create an account or sign in (with a Google account or with email and password), we collect your name, email address, and profile photo if you choose to add one. Sign-in and passwords are managed by Google&#x27;s Firebase Authentication service; we never see or store your password.</p>
 <h3>2.2 Your accounting data</h3>
 <p>The data you enter to run your business, such as:</p>
-<ul>
+<ul class="ticks">
 <li>Customers and suppliers: names, phone numbers, and details you enter about them.</li>
 <li>Invoices and their items, products and stock movements, expenses, categories, and currencies.</li>
 <li>Reports, images, and signatures you add in the app.</li>
@@ -166,15 +323,16 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <h3>2.9 AI assistant</h3>
 <p>The app includes an AI assistant that runs as a web page inside the app. Messages you type to the assistant are sent to the assistant service to process and generate replies. Do not send sensitive personal or financial data through the assistant. Assistant conversations are not used for advertising.</p>
 <h3>2.10 What we do not collect</h3>
-<ul>
+<ul class="ticks">
 <li>We do not collect your geographic location.</li>
 <li>The app contains no ads and does not use an advertising ID.</li>
 <li>We do not use third-party analytics or crash-reporting tools to track you.</li>
 <li>We do not sell or rent your data to anyone.</li>
 </ul>
 </section>
-<section><h2>3. How we use information</h2>
-<ul>
+<section class="card" id="sec-en-3">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>3. How we use information</h2>
+<ul class="ticks">
 <li>To operate your account and sync your accounting data across your devices.</li>
 <li>To manage your subscription, subscription requests, and their status.</li>
 <li>To send notifications about your account, subscription, and app updates.</li>
@@ -183,18 +341,20 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <li>To improve the app and fix bugs.</li>
 </ul>
 </section>
-<section><h2>4. Sharing information</h2>
+<section class="card" id="sec-en-4">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span>4. Sharing information</h2>
 <p>We do not sell your personal data or share it for marketing. Data is shared only in these cases:</p>
-<ul>
+<ul class="ticks">
 <li>Service providers that run the app&#x27;s infrastructure: Google Firebase services (Authentication, Realtime Database, Cloud Messaging, Storage), Google Drive when you enable backup, and the AI assistant service to process your messages to it. Google&#x27;s processing of data is governed by Google&#x27;s Privacy Policy.</li>
 <li>Team members you add yourself, limited to the data you share with them.</li>
 <li>Where required by law, or to protect our rights, users&#x27; rights, and safety.</li>
 </ul>
 <p>Support links inside the app (such as WhatsApp, Telegram, and Messenger) open external apps governed by their own privacy policies.</p>
 </section>
-<section><h2>5. App permissions</h2>
+<section class="card" id="sec-en-5">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span>5. App permissions</h2>
 <p>The app requests the following permissions, which you can grant or revoke in your device settings:</p>
-<ul>
+<ul class="ticks">
 <li>Internet and network state: for sync, sign-in, and notifications.</li>
 <li>Notifications: for account, subscription, and update alerts.</li>
 <li>Camera: for barcode scanning and taking photos.</li>
@@ -204,50 +364,89 @@ footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.95rem
 <li>Vibration and foreground service: for alerts and backup/sync tasks.</li>
 </ul>
 </section>
-<section><h2>6. Storage and security</h2>
+<section class="card" id="sec-en-6">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span>6. Storage and security</h2>
 <p>Your data is transmitted over encrypted connections (TLS) to Google Firebase services, and we apply access controls intended to limit each user&#x27;s data to their own account. You can also enable an app lock with a PIN or fingerprint to protect data on your device. However, no method of electronic transmission or storage is 100% secure, and we recommend protecting your Google account and email with a strong password and two-step verification.</p>
 </section>
-<section id="delete-account"><h2>7. Retention and account deletion</h2>
+<section class="card card-danger" id="sec-en-7">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>7. Retention and account deletion</h2>
 <p>We keep your data while your account exists and you use the app.</p>
 <p>Delete your account in the app: open Profile, choose Delete Account, and follow the steps. This deletes your sign-in account and the cloud data linked to it (user and device records) from our servers.</p>
 <p>If you cannot access the app, you can request deletion of your account and data by contacting us through the channels at the end of this policy; we will process your request after verifying your identity.</p>
 <p>Backups and files stored on your device or in your Google Drive account remain under your control and can be deleted by you at any time; uninstalling the app removes its local data.</p>
 <p>We may retain limited records for an additional period where required by law or for security and abuse-prevention purposes.</p>
 </section>
-<section><h2>8. Your rights</h2>
+<section class="card" id="sec-en-8">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span>8. Your rights</h2>
 <p>You have the right to access, correct, and delete your data, to export it through the app&#x27;s reports and backups, and to object to certain processing. To exercise any of these rights, contact us through the channels below and we will respond within a reasonable time.</p>
 </section>
-<section><h2>9. Children&#x27;s privacy</h2>
+<section class="card" id="sec-en-9">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span>9. Children&#x27;s privacy</h2>
 <p>The app is intended for business owners and adults and is not directed to children under 13 (or under the legal age in your country). We do not knowingly collect data from children; if you learn that a child has created an account, contact us to delete their data.</p>
 </section>
-<section><h2>10. External links and services</h2>
+<section class="card" id="sec-en-10">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>10. External links and services</h2>
 <p>The app may contain links to external services (such as WhatsApp, Telegram, Messenger, and GitHub). We do not control the privacy practices of those services and recommend reviewing their policies.</p>
 </section>
-<section><h2>11. Changes to this policy</h2>
+<section class="card" id="sec-en-11">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>11. Changes to this policy</h2>
 <p>We may update this Privacy Policy from time to time. We will publish the updated version on this page with a new effective date, and where changes are material we will notify you in the app where feasible. Your continued use of the app after an update means you accept the updated policy.</p>
 </section>
-<section><h2>12. Contact us</h2>
+<section class="card" id="sec-en-12">
+<h2><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>12. Contact us</h2>
 <p>Developer: Thabit Algodai.</p>
 <p>For privacy questions or data deletion requests, contact us via the developer&#x27;s GitHub page: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a> or through the support channels inside the app.</p>
-</section>
+</section></main>
+  </div>
 </div>
-</main>
+
 <footer>
-<p>© 2026 Thabit Algodai — Hisabati (com.my.book.thabit)</p>
+  <p data-lang="ar">© 2026 ثابت الذعمري (Thabit Algodai) — تطبيق حساباتي • <a href="https://github.com/thabitalgodai" dir="ltr">GitHub</a></p>
+  <p data-lang="en" class="hidden" dir="ltr">© 2026 Thabit Algodai — Hisabati App • <a href="https://github.com/thabitalgodai">GitHub</a></p>
 </footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 <script>
 function setLang(l){
   var ar = l === 'ar';
   document.documentElement.lang = ar ? 'ar' : 'en';
   document.documentElement.dir = ar ? 'rtl' : 'ltr';
-  ['t','s','content'].forEach(function(k){
-    document.getElementById(k+'-ar').classList.toggle('hidden', !ar);
-    document.getElementById(k+'-en').classList.toggle('hidden', ar);
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.classList.toggle('hidden', el.getAttribute('data-lang') !== l);
   });
   document.getElementById('btn-ar').classList.toggle('active', ar);
   document.getElementById('btn-en').classList.toggle('active', !ar);
+  try{ localStorage.setItem('hisabati-policy-lang', l); }catch(e){}
+  observeSections();
 }
-if (location.hash === '#delete-account') { /* keep Arabic default; anchor target exists in both */ }
+var observer = null;
+function observeSections(){
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        document.querySelectorAll('.toc a').forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('data-toc') === en.target.id);
+        });
+      }
+    });
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  document.querySelectorAll('section.card:not(.hidden)').forEach(function(s){ observer.observe(s); });
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('topBtn').style.display = window.scrollY > 600 ? 'grid' : 'none';
+});
+document.addEventListener('DOMContentLoaded', function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('hisabati-policy-lang'); }catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  if (location.hash === '#delete-account'){
+    var target = document.querySelector('[data-delete-anchor="1"]');
+    if (target) setTimeout(function(){ target.scrollIntoView({behavior:'smooth'}); }, 150);
+  }
+});
 </script>
 </body>
 </html>
