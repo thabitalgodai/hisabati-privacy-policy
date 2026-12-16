@@ -178,6 +178,8 @@ body{background-image:radial-gradient(rgba(29,78,216,.07) 1.2px,transparent 1.2p
 .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
       mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
 .tab.active{box-shadow:0 6px 20px rgba(0,141,205,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.tab-delete{background:linear-gradient(135deg,rgba(220,38,38,.32),rgba(220,38,38,.14));
+  border-color:rgba(248,113,113,.6);color:#fecaca;font-weight:800}
 .hl{position:relative;overflow:hidden}
 .hl::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;
   background:linear-gradient(90deg,var(--blue),var(--violet),var(--gold))}
@@ -196,6 +198,14 @@ footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bot
 footer nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.94rem;
   border:1px solid var(--border);background:var(--card);border-radius:999px;padding:5px 18px;transition:.2s}
 footer nav a:hover{color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent}
+.mail-btn{display:inline-block;margin:14px 0 6px}
+.steps{counter-reset:step;list-style:none;padding:0;margin:14px 0}
+.steps li{position:relative;padding-inline-start:52px;margin:14px 0;min-height:38px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;
+  inset-inline-start:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;
+  place-items:center;color:#fff;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  box-shadow:0 6px 16px rgba(0,141,205,.35)}
 @media (prefers-reduced-motion:reduce){.btn-main::after,.scroll-hint svg{animation:none}}
 </style>
 </head>
@@ -233,7 +243,9 @@ footer nav a:hover{color:#fff;background:linear-gradient(135deg,var(--blue),var(
 <a class="tab" href="#en-9" data-spy="en-9">Children</a>
 <a class="tab" href="#en-10" data-spy="en-10">Links</a>
 <a class="tab" href="#en-11" data-spy="en-11">Changes</a>
-<a class="tab" href="#en-12" data-spy="en-12">Contact</a></div>
+<a class="tab" href="#en-12" data-spy="en-12">Contact</a>
+<span class="tab-sep"></span>
+<a class="tab tab-delete" href="delete-account.html">طلب حذف الحساب</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -250,9 +262,11 @@ footer nav a:hover{color:#fff;background:linear-gradient(135deg,var(--blue),var(
     <div class="cta">
       <a class="btn btn-main" href="#arabic">اقرأ السياسة بالعربية</a>
       <a class="btn btn-ghost" href="#english">Read in English</a>
-      <a class="btn btn-ghost" href="#delete-account">حذف الحساب</a>
+      <a class="btn btn-ghost" href="delete-account.html">حذف الحساب</a>
     </div>
-  <a class="scroll-hint" href="#arabic">مرّر للأسفل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></a></div>
+    <a class="scroll-hint" href="#arabic">مرّر للأسفل
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></a>
+  </div>
 </header>
 
 <div class="wrap">
@@ -262,120 +276,127 @@ footer nav a:hover{color:#fff;background:linear-gradient(135deg,var(--blue),var(
 <div class="hl reveal"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h3>حذف الحساب بيدك</h3><p>احذف حسابك وبياناتك السحابية من داخل التطبيق مباشرة.</p></div>
 <div class="hl reveal"><span class="hl-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h3>نقل مشفر</h3><p>بياناتك تنتقل عبر اتصالات مشفرة إلى خدمات Google Firebase.</p></div>
 </div>
-
   <div class="lang-head" id="arabic">
     <span class="badge2">النسخة العربية</span>
     <p>سياسة خصوصية تطبيق حساباتي كاملة بالعربية — اضغط أي تبويب في الأعلى للانتقال مباشرة إلى القسم.</p>
   </div>
   <section class="card reveal" id="ar-1">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span><h2>1. مقدمة</h2><span class="sec-num">01</span></div>
-<p>توضح سياسة الخصوصية هذه كيف يجمع تطبيق «حساباتي» (Hisabati) — حزمة com.my.book.thabit — بياناتك ويستخدمها ويحميها. التطبيق من تطوير ثابت الذعمري (Thabit Algodai)، وهو تطبيق محاسبة وإدارة حسابات لأصحاب الأعمال والمحلات، يعمل على أجهزة أندرويد.</p>
-<p>باستخدامك التطبيق وإنشاء حساب فيه، فأنت توافق على ممارسات البيانات الموضحة في هذه السياسة. إذا لم توافق، فلا تستخدم التطبيق.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span><h2>مقدمة ونطاق السياسة</h2><span class="sec-num">01</span></div>
+<p>توضح هذه السياسة البيانات التي يصل إليها تطبيق حساباتي على أندرويد (com.my.book.thabit) من المطوّر ثابت الذعمري، ولماذا يستخدمها، ومتى تنتقل من جهازك. حساباتي تطبيق لإدارة الحسابات والمحاسبة لأصحاب الأعمال والمحلات.</p>
+<p>باستخدامك التطبيق فأنت توافق على هذه السياسة. إن لم توافق عليها فلا تستخدم التطبيق.</p>
+<ul class="ticks">
+<li>لا نبيع بياناتك لأي جهة.</li>
+<li>لا توجد إعلانات في التطبيق، ولا أدوات تحليلات أو تتبّع إعلاني.</li>
+<li>لا نجمع موقعك الجغرافي.</li>
+</ul>
 </section>
 <section class="card reveal" id="ar-2">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h2>2. البيانات التي نجمعها</h2><span class="sec-num">02</span></div>
-<h3>2.1 بيانات الحساب</h3>
-<p>عند إنشاء حساب أو تسجيل الدخول (عبر حساب Google أو البريد الإلكتروني وكلمة المرور) نجمع: الاسم، والبريد الإلكتروني، وصورة الملف الشخصي إن اخترت إضافتها. تتم إدارة تسجيل الدخول وكلمات المرور عبر خدمة Firebase Authentication من Google، ولا نطّلع نحن على كلمة مرورك ولا نخزنها.</p>
-<h3>2.2 بياناتك المحاسبية</h3>
-<p>البيانات التي تدخلها لإدارة عملك، مثل:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h2>البيانات التي نجمعها</h2><span class="sec-num">02</span></div>
+<h3>بيانات الحساب والاشتراك</h3>
 <ul class="ticks">
-<li>العملاء والموردون: الأسماء وأرقام الهواتف والبيانات التي تدخلها عنهم.</li>
-<li>الفواتير وبنودها، والمنتجات والمخزون وحركاته، والمصروفات، والتصنيفات والعملات.</li>
-<li>التقارير والصور والتوقيعات التي تضيفها داخل التطبيق.</li>
+<li>عند إنشاء حساب أو تسجيل الدخول نعالج اسمك وبريدك الإلكتروني ومعرّف حسابك وحالة الحساب. يعالج Google Firebase Authentication بيانات تسجيل الدخول، وإذا استخدمت تسجيل الدخول بحساب Google فقد نتلقى رابط صورة حسابك لعرضها في ملفك الشخصي.</li>
+<li>نستخدم بيانات الخطة وحالة الاشتراك ومدته وطلبات التفعيل لإدارة الاشتراك وتقديم الدعم.</li>
+<li>عند اختيار التواصل بشأن التفعيل عبر واتساب، يفتح التطبيق رابطاً قد يتضمن اسمك ومعرّف حسابك وتفاصيل الخطة. واتساب خدمة منفصلة، وقد تتضمن مراسلتك أي معلومات أو إيصالات تختار إرسالها.</li>
 </ul>
-<p>تُحفظ هذه البيانات على جهازك، وتُزامَن إلى قاعدة بيانات Firebase Realtime Database المرتبطة بحسابك لتمكين المزامنة بين أجهزتك واستعادتها عند تغيير الجهاز.</p>
-<h3>2.3 بيانات الاشتراك</h3>
-<p>إذا اشتركت في إحدى خطط التطبيق، نحفظ بيانات اشتراكك: الخطة، وتاريخا البدء والانتهاء، وحالة الاشتراك، وطلبات الاشتراك التي ترسلها. يتم الدفع خارج التطبيق (مثل التحويل البنكي)، ولا نجمع داخل التطبيق أي بيانات بطاقات دفع أو حسابات بنكية.</p>
-<h3>2.4 بيانات الفريق</h3>
-<p>إذا استخدمت ميزة الفريق، نحفظ بيانات عضوية الفريق والأدوار، وتظهر البيانات المحاسبية التي تشاركها لأعضاء الفريق الذين تضيفهم بنفسك. أنت المسؤول عن اختيار من تدعوه إلى فريقك.</p>
-<h3>2.5 بيانات الجهاز والإشعارات</h3>
-<p>لإرسال الإشعارات وإدارة جلستك وحماية حسابك، نحفظ: رمز إشعارات Firebase Cloud Messaging (FCM) الخاص بجهازك، ومعرّف الجهاز، ووقت آخر نشاط، وحالة تسجيل الدخول. قد تصلك إشعارات عامة عن الأخبار والتحديثات، ويمكنك إيقاف الإشعارات في أي وقت من إعدادات التطبيق أو الجهاز.</p>
-<h3>2.6 جهات الاتصال</h3>
-<p>يطلب التطبيق إذن جهات الاتصال فقط عندما تختار استيراد عميل أو مورد من جهات اتصالك؛ عندها يُحفظ الاسم ورقم الهاتف اللذان تختارهما ضمن بياناتك المحاسبية. لا نرفع دفتر عناوينك كاملاً ولا نصل إليه في الخلفية.</p>
-<h3>2.7 الكاميرا والصور</h3>
-<p>تُستخدم الكاميرا لمسح الباركود والتقاط صور المنتجات أو الملف الشخصي. تبقى الصور على جهازك ما لم تختر مزامنتها أو مشاركتها بنفسك (مثل صورة الملف الشخصي التي قد تُخزَّن في خدمات Google Firebase المرتبطة بحسابك).</p>
-<h3>2.8 النسخ الاحتياطي</h3>
-<p>يمكنك تفعيل النسخ الاحتياطي الاختياري لبياناتك إلى حسابك في Google Drive، ويصل التطبيق فقط إلى الملفات التي ينشئها بنفسه (صلاحية Drive المحدودة)، أو حفظ نسخ احتياطية محلية على جهازك. هذه النسخ تحت سيطرتك الكاملة في حسابك وجهازك.</p>
-<h3>2.9 المساعد الذكي</h3>
-<p>يحتوي التطبيق على مساعد ذكي يعمل كصفحة ويب داخل التطبيق. الرسائل التي تكتبها للمساعد تُرسل إلى خدمة المساعد لمعالجتها وتوليد الردود. لا ترسل عبر المساعد بيانات شخصية أو مالية حساسة. لا تُستخدم محادثات المساعد للإعلانات.</p>
-<h3>2.10 بيانات لا نجمعها</h3>
+<h3>معرّفات الجهاز والإشعارات</h3>
 <ul class="ticks">
-<li>لا نجمع موقعك الجغرافي.</li>
-<li>لا يحتوي التطبيق على إعلانات ولا يستخدم معرّف الإعلانات.</li>
-<li>لا نستخدم أدوات تحليلات أو تقارير أعطال من أطراف ثالثة لتتبعك.</li>
-<li>لا نبيع بياناتك ولا نؤجرها لأي جهة.</li>
+<li>نسجّل معرّف جهاز لإدارة الأجهزة المرتبطة بحسابك، ويشمل معرّف أندرويد وطراز الجهاز والشركة المصنّعة والرقم التسلسلي إذا أتاحه النظام.</li>
+<li>نستخدم رمز Firebase Cloud Messaging لإيصال الإشعارات إلى جهازك، ويمكنك إدارة إذن الإشعارات من إعدادات أندرويد.</li>
 </ul>
+<h3>السجلات المحاسبية وميزات الجهاز</h3>
+<p>يحفظ التطبيق سجلات العمل في قاعدة بيانات على جهازك، وقد تتضمن بيانات العملاء والموردين والموظفين، والفواتير والسندات والمصروفات والمخزون والتقارير والصور والتوقيعات. مزامنة الفريق قيد التطوير؛ إذا كانت مفعّلة لحساب مرتبط بفريق، فقد يرسل التطبيق تلقائياً سجلات العمل المعلّقة للمزامنة إلى Firebase Realtime Database عند توفر الاتصال، وتُتاح سجلات الفريق عبر الميزة بحسب صلاحيات الوصول المطبّقة. يمكن أن تتضمن هذه السجلات معلومات عن أشخاص آخرين، فأدخل فقط المعلومات التي يحق لك استخدامها في عملك.</p>
+<ul class="ticks">
+<li>جهات الاتصال: عند اختيار استيراد جهة اتصال، يقرأ التطبيق الاسم ورقم الهاتف من الجهة التي اخترتها فقط لتعبئة بيانات العميل أو الفاتورة. إذا حفظت هذه المعلومات في سجلاتك فقد تنتقل معها عند المزامنة أو النسخ الاحتياطي أو مشاركة تقرير.</li>
+<li>الكاميرا والصور: تُستخدم الكاميرا لمسح الباركود أو التقاط صورة عند اختيار ميزة تدعم ذلك، ويمكنك اختيار الصور اللازمة لسجلاتك.</li>
+<li>البصمة: عند تفعيل قفل التطبيق بالبصمة يتحقق أندرويد منها؛ لا يحصل حساباتي على قالب بصمتك.</li>
+</ul>
+<h3>النسخ الاحتياطية والتصدير</h3>
+<p>يمكنك إنشاء نسخة احتياطية على جهازك أو استخدام Google Drive بعد ربط حساب Google والسماح بالوصول إلى ملفات النسخ التي يديرها التطبيق؛ يستخدم حساباتي إذن drive.file ويحفظ نسخة قاعدة البيانات كملف في مساحة Drive العادية، وليس في مساحة بيانات تطبيق مخفية. قد يعمل النسخ إلى Drive تلقائياً إذا فعّلت النسخ التلقائي. ملفات قواعد البيانات المنسوخة بهذه الطريقة ليست مشفّرة بكلمة مرور من حساباتي. وعند تصدير ملف أو مشاركته يستطيع التطبيق أو الشخص الذي اخترته استقبال ذلك الملف، فاحذف النسخ التي حفظتها خارج التطبيق من مكان حفظها عندما لا تحتاجها.</p>
+<h3>المساعد الذكي</h3>
+<p>المساعد ميزة اختيارية تفتح صفحة مساعدة داخل التطبيق، ولا يرسل تطبيق أندرويد سجلاتك المحاسبية إلى الصفحة عند فتحها. عند إرسال سؤال يُرسل النص إلى خدمة المساعد لإنشاء الرد، وقد يمر عبر Cloudflare وإلى OpenRouter ومزوّد النموذج. يمكن أن يُحفظ سجل المحادثة محلياً في صفحة المساعد، وإذا استخدمت الإدخال الصوتي تستخدم الصفحة ميزة التعرّف على الكلام المتاحة على جهازك. لا تدخل كلمات مرور أو بيانات دفع أو معلومات شخصية أو سجلات سرية في المحادثة.</p>
 </section>
 <section class="card reveal" id="ar-3">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h2>3. كيف نستخدم البيانات</h2><span class="sec-num">03</span></div>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h2>كيف نستخدم البيانات</h2><span class="sec-num">03</span></div>
 <ul class="ticks">
-<li>تشغيل حسابك ومزامنة بياناتك المحاسبية بين أجهزتك.</li>
-<li>إدارة اشتراكك وطلبات الاشتراك والتحقق من حالتها.</li>
-<li>إرسال الإشعارات المتعلقة بحسابك واشتراكك وتحديثات التطبيق.</li>
-<li>تقديم الدعم الفني والرد على استفساراتك.</li>
-<li>حماية الحسابات ومنع إساءة الاستخدام والاحتيال.</li>
-<li>تحسين التطبيق وإصلاح الأخطاء.</li>
+<li>تشغيل حسابك وتسجيل الدخول وإدارة الاشتراك والتفعيل وتقديم الدعم.</li>
+<li>إيصال الإشعارات إلى جهازك وإدارة الأجهزة المرتبطة بحسابك.</li>
+<li>حفظ سجلاتك المحاسبية، ومزامنة الفريق عند تفعيلها، والنسخ الاحتياطي عند اختيارك.</li>
+<li>تشغيل المساعد الذكي والرد على أسئلتك.</li>
+<li>حماية الحساب ومنع إساءة الاستخدام وتحسين استقرار التطبيق.</li>
 </ul>
+<p>لا نستخدم بياناتك لأغراض إعلانية، ولا نبيعها لأي طرف.</p>
 </section>
 <section class="card reveal" id="ar-4">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span><h2>4. مشاركة البيانات</h2><span class="sec-num">04</span></div>
-<p>لا نبيع بياناتك الشخصية ولا نشاركها لأغراض تسويقية. تتم مشاركة البيانات فقط في الحالات التالية:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span><h2>مشاركة البيانات والجهات المعالجة</h2><span class="sec-num">04</span></div>
 <ul class="ticks">
-<li>مزودو الخدمة الذين يشغّلون البنية التحتية للتطبيق: خدمات Google Firebase (المصادقة، قاعدة البيانات، الإشعارات، التخزين)، وGoogle Drive عند تفعيلك النسخ الاحتياطي، وخدمة المساعد الذكي لمعالجة رسائلك إليه. تخضع معالجة Google للبيانات لسياسة خصوصية Google.</li>
-<li>أعضاء فريقك الذين تضيفهم بنفسك، في حدود البيانات التي تشاركها معهم.</li>
-<li>إذا طلب القانون ذلك، أو لحماية حقوقنا وحقوق المستخدمين وسلامتهم.</li>
+<li>Google وFirebase: لتسجيل الدخول والمصادقة وقاعدة البيانات والإشعارات، وGoogle Drive لحفظ النسخ الاحتياطية عند اختيارك.</li>
+<li>أعضاء فريقك: إذا كانت مزامنة الفريق مفعّلة، يستطيع أعضاء الفريق الوصول إلى سجلات العمل المتاحة لهم.</li>
+<li>خدمة المساعد: قد تمر أسئلتك عبر Cloudflare إلى OpenRouter ومزوّد النموذج لمعالجتها وإنشاء الرد.</li>
+<li>واتساب: عند اختيارك متابعة طلب التفعيل أو الدعم عبره، تُعالج بيانات مراسلتك وفق سياسة واتساب.</li>
+<li>من تختارهم أنت عند تصدير ملف أو مشاركة تقرير أو نسخة احتياطية.</li>
 </ul>
-<p>روابط الدعم داخل التطبيق (مثل واتساب وتيليجرام وماسنجر) تفتح تطبيقات خارجية تخضع لسياسات الخصوصية الخاصة بها.</p>
+<p>قد نفصح عن بيانات عند وجود طلب قانوني ملزم، أو لحماية حقوقنا أو حقوق المستخدمين وسلامتهم. عدا ما سبق، لا نشارك بياناتك مع أطراف ثالثة لأغراضها الخاصة، ولا نشاركها لأغراض إعلانية أبداً.</p>
 </section>
 <section class="card reveal" id="ar-5">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span><h2>5. أذونات التطبيق</h2><span class="sec-num">05</span></div>
-<p>يطلب التطبيق الأذونات التالية، ويمكنك منحها أو سحبها من إعدادات جهازك:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span><h2>أذونات أندرويد بالتفصيل</h2><span class="sec-num">05</span></div>
+<p>بعض الأذونات يطلبها التطبيق عند اختيار ميزة، وبعضها للنظام أو لخدمات Firebase ولا يفتح نافذة إذن. إذا رفضت إذناً اختيارياً فقد تتوقف الميزة التي تحتاجه، ويمكنك تغيير أذونات التطبيق من إعدادات أندرويد في أي وقت.</p>
 <ul class="ticks">
-<li>الإنترنت وحالة الشبكة: للمزامنة وتسجيل الدخول والإشعارات.</li>
-<li>الإشعارات: لتنبيهات الحساب والاشتراك والتحديثات.</li>
-<li>الكاميرا: لمسح الباركود والتقاط الصور.</li>
-<li>الصور والملفات والتخزين: لصور المنتجات والملف الشخصي، وملفات النسخ الاحتياطي والتقارير (PDF) التي تنشئها أو تستعيدها.</li>
-<li>جهات الاتصال: لاختيار عميل أو مورد عند طلبك فقط.</li>
-<li>البصمة: لقفل التطبيق اختيارياً؛ تتم المعالجة على جهازك ولا تغادر بيانات بصمتك الجهاز أبداً.</li>
-<li>الاهتزاز والخدمة الأمامية: لتنبيهات ومهام النسخ الاحتياطي والمزامنة.</li>
+<li>INTERNET وACCESS_NETWORK_STATE: الاتصال بالإنترنت والتحقق من توفر الشبكة لتسجيل الدخول والإشعارات، ولخدمات Drive والمساعد والمزامنة عندما تُستخدم. التحقق من توفر الاتصال لا يطلب موقعك الجغرافي.</li>
+<li>CAMERA: تُفتح الكاميرا عند مسح باركود أو عندما تختار التقاط صورة لمنتج. يقرأ قارئ الباركود الرمز دون حفظ صورة للمسح، وتُحفظ الصورة التي تلتقطها للميزة محلياً عند اختيارها؛ ويمكن مشاركة معلومات السجل أو الملف لاحقاً إذا استخدمت ميزة تنقلها.</li>
+<li>READ_CONTACTS: عند استيراد جهة اتصال يقرأ التطبيق اسم الجهة التي تختارها ورقم هاتفها لتعبئة السجل. إذا حفظت البيانات فقد تدخل في نسخة احتياطية أو تصدير أو مزامنة للسجل بحسب الميزات التي تستخدمها.</li>
+<li>WRITE_CONTACTS: يعلن المشروع هذا الإذن، لكن لم يثبت استخدامه لإضافة جهات اتصال أو تعديل دفتر الهاتف. حفظ جهة اتصال مستوردة في حساباتي يكتب في سجل التطبيق، وليس في دفتر الهاتف.</li>
+<li>READ_MEDIA_IMAGES: يطلب مسار اختيار صورة المنتج في أندرويد 13 والأحدث صلاحية قراءة الصور قبل فتح منتقي الملفات. يستخدم التطبيق الصورة التي تختارها، وليس هذا سبباً لرفع معرض الصور.</li>
+<li>READ_EXTERNAL_STORAGE وWRITE_EXTERNAL_STORAGE: يستخدم مسار النسخ المحلي أذونات قراءة الملفات وكتابتها على إصدارات أندرويد الأقدم لنسخ قاعدة البيانات أو استعادتها، ويستخدم مسار اختيار صورة المنتج إذن القراءة على أندرويد 6 إلى 12. تبقى هذه العمليات على الجهاز ما لم تختر نقل البيانات بميزة أخرى.</li>
+<li>MANAGE_EXTERNAL_STORAGE: يطلب مسار النسخ الاحتياطي والاستعادة المحليين وصول «كل الملفات» من إعدادات النظام على أندرويد 11 والأحدث. هذا إذن واسع، ويستخدمه المسار للوصول إلى ملفات النسخ المحلية؛ وهو غير إذن Google Drive.</li>
+<li>USE_BIOMETRIC وUSE_FINGERPRINT: إذنان مصرّح بهما لقفل التطبيق. يتحقق أندرويد من هويتك عبر واجهة قفل الجهاز، ولا يستلم حساباتي بصمتك أو رمز قفل الجهاز أو نمطه.</li>
+<li>POST_NOTIFICATIONS وإذن استقبال رسائل Firebase: يسمح إذن أندرويد بعرض الإشعارات، ويتيح إذن رسائل Firebase استقبال رسائل الدفع، ويستخدم التطبيق أيضاً إشعاراً لإظهار حالة النسخ الاحتياطي الجاري. رمز توصيل إشعارات Firebase معرّف منفصل كما هو مذكور أعلاه.</li>
+<li>FOREGROUND_SERVICE: يتيح تشغيل خدمة النسخ إلى Google Drive مع إشعار يبيّن حالة العملية. يُنقل ملف قاعدة البيانات إلى Drive فقط عندما تستخدم مسار Drive، بما فيه النسخ التلقائي إذا فعّلته.</li>
+<li>WAKE_LOCK: يسمح لمكوّن تسليم رسائل Firebase بإبقاء المعالج نشطاً لفترة وجيزة أثناء معالجة رسالة. الإذن نفسه لا يمنح وصولاً إلى ملفاتك أو جهات اتصالك.</li>
+<li>VIBRATE: إذن للتحكم في اهتزاز الجهاز، وليس إذناً لقراءة بيانات شخصية. لم يثبت لنا استخدام مباشر له في كود التطبيق الذي راجعناه.</li>
 </ul>
 </section>
 <section class="card reveal" id="ar-6">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h2>6. التخزين والأمان</h2><span class="sec-num">06</span></div>
-<p>تُنقل بياناتك عبر اتصالات مشفرة (TLS) إلى خدمات Google Firebase، ونطبق ضوابط وصول تهدف إلى حصر بيانات كل مستخدم بحسابه. يمكنك أيضاً تفعيل قفل التطبيق برقم سري أو بصمة لحماية بياناتك على الجهاز. مع ذلك، لا توجد وسيلة نقل أو تخزين إلكتروني آمنة بنسبة 100%، وننصحك بحماية حساب Google وبريدك الإلكتروني بكلمة مرور قوية وتحقق بخطوتين.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h2>الأمان والاحتفاظ بالبيانات</h2><span class="sec-num">06</span></div>
+<p>تنتقل البيانات بين التطبيق وخدمات Google وFirebase عبر اتصالات مشفّرة (HTTPS). بيانات حسابك مرتبطة بمعرّف حسابك، ويتطلب الوصول إليها تسجيل الدخول في التطبيق؛ استخدم كلمة مرور قوية وحافظ على أمان جهازك وحساب Google الخاص بك.</p>
+<p>سجلاتك المحاسبية الأساسية محفوظة على جهازك، لذا فإن حماية جهازك بقفل شاشة أمر مهم. نسخ Google Drive والملفات المصدّرة ليست مشفّرة بكلمة مرور من حساباتي، فاحفظها في أماكن آمنة ولا تشاركها إلا مع من تثق بهم.</p>
+<p>نحتفظ ببيانات الحساب والاشتراك ما دام حسابك قائماً، وعند حذف الحساب تُحذف كما هو موضح في قسم حذف الحساب. النسخ الاحتياطية والملفات التي حفظتها خارج التطبيق تبقى تحت سيطرتك حتى تحذفها بنفسك.</p>
+<p>لا يوجد نظام آمن بنسبة 100%، لكننا نعمل على حماية بياناتك وتقليل ما نجمعه إلى ما تحتاجه الميزات التي تستخدمها.</p>
 </section>
 <section class="card reveal card-danger" id="delete-account">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h2>7. الاحتفاظ بالبيانات وحذف الحساب</h2><span class="sec-num">07</span></div>
-<p>نحتفظ ببياناتك ما دام حسابك قائماً وتستخدم التطبيق.</p>
-<p>حذف الحساب من داخل التطبيق: افتح «الملف الشخصي» ثم اختر «حذف الحساب» واتبع الخطوات. سيؤدي ذلك إلى حذف حساب تسجيل الدخول وبياناتك السحابية المرتبطة به (بيانات المستخدم وأجهزته) من خوادمنا.</p>
-<p>إذا لم تستطع الوصول إلى التطبيق، يمكنك طلب حذف حسابك وبياناتك بالتواصل معنا عبر قنوات التواصل في نهاية هذه السياسة، وسنعالج طلبك بعد التحقق من هويتك.</p>
-<p>النسخ الاحتياطية والملفات المحفوظة على جهازك أو في حسابك على Google Drive تبقى تحت سيطرتك، ويمكنك حذفها بنفسك في أي وقت؛ وحذف التطبيق من جهازك يزيل بياناته المحلية.</p>
-<p>قد نحتفظ بسجلات محدودة لفترة إضافية إذا تطلب القانون ذلك أو لأغراض أمنية ومنع إساءة الاستخدام.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h2>حذف الحساب والبيانات</h2><span class="sec-num">07</span></div>
+<p>لبدء حذف حسابك داخل حساباتي: افتح الملف الشخصي، واختر «حذف الحساب»، ثم أكّد هويتك بكلمة المرور أو بحساب Google. عند إتمام الحذف بنجاح يُحذف سجل حسابك وبيانات الأجهزة المرتبطة به وطلبات الاشتراك المرتبطة به من قاعدة بيانات حساباتي، ثم يُحذف حساب حساباتي من خدمة المصادقة. لا يحذف ذلك حسابك لدى Google، وإزالة التطبيق وحدها لا تحذف الحساب.</p>
+<p>زر الحذف لا يمسح ملفات النسخ الاحتياطية في Google Drive أو الملفات التي صدّرتها؛ يمكنك حذفها من أماكن حفظها. وإذا كان حسابك قد استخدم مزامنة الفريق، لا يمسح الزر سجلات العمل المشتركة المحفوظة بشكل منفصل.</p>
+<p>لطلب حذف حسابك وبياناته من خارج التطبيق، راجع صفحة طلب حذف الحساب (<a href="delete-account.html" dir="ltr">delete-account.html</a>) أو تواصل معنا بالبريد. نتحقق من ملكية الحساب قبل تنفيذ الطلب، وعند إتمامه نحذف الحساب والبيانات الشخصية المرتبطة به التي نحتفظ بها، بما فيها البيانات الشخصية في سجلات الاشتراك أو الدعم أو الفريق إن وجدت، ولا نحتفظ بهذه البيانات الشخصية بعد إتمام الطلب. ننفّذ طلب الحذف عادة خلال 30 يوماً من اكتمال التحقق من الملكية.</p>
 </section>
 <section class="card reveal" id="ar-8">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span><h2>8. حقوقك</h2><span class="sec-num">08</span></div>
-<p>لك الحق في الوصول إلى بياناتك وتصحيحها وحذفها، وتصديرها عبر تقارير التطبيق ونسخه الاحتياطية، والاعتراض على معالجة معينة. لممارسة أي من هذه الحقوق، تواصل معنا عبر قنوات التواصل أدناه وسنرد خلال مدة معقولة.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span><h2>حقوقك وخياراتك</h2><span class="sec-num">08</span></div>
+<ul class="ticks">
+<li>الوصول إلى بياناتك وتصحيحها من داخل التطبيق عبر الملف الشخصي وسجلاتك.</li>
+<li>تصدير سجلاتك ونسخها احتياطياً متى شئت.</li>
+<li>حذف حسابك وبياناته كما هو موضح في قسم حذف الحساب.</li>
+<li>إدارة الأذونات والإشعارات من إعدادات أندرويد، وإيقاف النسخ التلقائي أو مزامنة الفريق من إعدادات التطبيق إن كنت قد فعّلتهما.</li>
+<li>التواصل معنا لأي طلب يتعلق بخصوصيتك؛ قد نتحقق من هويتك قبل تنفيذ طلبات البيانات حمايةً لحسابك.</li>
+</ul>
 </section>
 <section class="card reveal" id="ar-9">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span><h2>9. خصوصية الأطفال</h2><span class="sec-num">09</span></div>
-<p>التطبيق موجه لأصحاب الأعمال والبالغين، وليس موجهاً للأطفال دون 13 عاماً (أو دون السن القانوني في بلدك). لا نجمع عن قصد بيانات من الأطفال؛ وإذا علمت أن طفلاً أنشأ حساباً، فتواصل معنا لحذف بياناته.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span><h2>خصوصية الأطفال</h2><span class="sec-num">09</span></div>
+<p>حساباتي موجّه لأصحاب الأعمال والبالغين، وليس موجّهاً للأطفال دون 13 عاماً. لا نجمع عن قصد بيانات شخصية من الأطفال، وإذا علمنا أننا جمعنا بيانات طفل دون موافقة وليّه حذفناها. إن اعتقدت أن طفلاً قدّم لنا بيانات شخصية فتواصل معنا لحذفها.</p>
 </section>
 <section class="card reveal" id="ar-10">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h2>10. روابط وخدمات خارجية</h2><span class="sec-num">10</span></div>
-<p>قد يحتوي التطبيق على روابط لخدمات خارجية (مثل واتساب وتيليجرام وماسنجر وGitHub). لا نتحكم في ممارسات الخصوصية لتلك الخدمات، وننصحك بمراجعة سياساتها.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h2>الروابط والخدمات الخارجية</h2><span class="sec-num">10</span></div>
+<p>قد يفتح التطبيق خدمات خارجية عند اختيارك، مثل Google وGoogle Drive وواتساب وصفحة المساعد الذكي وروابط الدعم. تخضع تلك الخدمات لسياسات الخصوصية الخاصة بها، ولسنا مسؤولين عن ممارساتها، فننصحك بمراجعة سياساتها قبل استخدامها.</p>
 </section>
 <section class="card reveal" id="ar-11">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h2>11. تغييرات هذه السياسة</h2><span class="sec-num">11</span></div>
-<p>قد نحدّث سياسة الخصوصية هذه من وقت لآخر. سننشر النسخة المحدثة على هذه الصفحة مع تاريخ سريان جديد، وإذا كانت التغييرات جوهرية فسننبهك داخل التطبيق عند الإمكان. استمرارك في استخدام التطبيق بعد التحديث يعني قبولك السياسة المحدثة.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h2>تغييرات هذه السياسة</h2><span class="sec-num">11</span></div>
+<p>قد نحدّث هذه السياسة عند تغيّر ميزات التطبيق أو المتطلبات القانونية أو متطلبات المتجر. ننشر النسخة الجديدة على هذه الصفحة مع تحديث تاريخ السريان، ونعلن التغييرات الجوهرية داخل التطبيق أو بوسيلة مناسبة. استمرارك في استخدام التطبيق بعد سريان التحديث يعني قبولك السياسة المحدّثة.</p>
 </section>
 <section class="card reveal" id="ar-12">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>12. التواصل معنا</h2><span class="sec-num">12</span></div>
-<p>المطور: ثابت الذعمري (Thabit Algodai).</p>
-<p>للاستفسارات المتعلقة بالخصوصية أو طلبات حذف البيانات، تواصل معنا عبر صفحة المطور على GitHub: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a> أو عبر قنوات الدعم داخل التطبيق.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>التواصل معنا</h2><span class="sec-num">12</span></div>
+<p>المطوّر: ثابت الذعمري (Thabit Algodai).</p>
+<p>للاستفسار عن الخصوصية أو ممارسة حقوقك أو طلب حذف حسابك، تواصل عبر البريد: <a href="mailto:sabet122x@gmail.com" dir="ltr">sabet122x@gmail.com</a> أو عبر قنوات الدعم داخل التطبيق. لا ترسل كلمة المرور أو رموز التحقق أبداً.</p>
+<p>صفحة المطوّر على GitHub: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a></p>
 </section>
-
   <div class="divider"></div>
-
   <div dir="ltr">
     <div class="lang-head" id="english">
       <span class="badge2">English Version</span>
@@ -389,119 +410,131 @@ footer nav a:hover{color:#fff;background:linear-gradient(135deg,var(--blue),var(
 </div>
     <div style="height:26px"></div>
     <section class="card reveal" id="en-1">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span><h2>1. Introduction</h2><span class="sec-num">01</span></div>
-<p>This Privacy Policy explains how the Hisabati app (حساباتي), package com.my.book.thabit, collects, uses, and protects your information. The app is developed by Thabit Algodai and provides accounting and account management for business and shop owners on Android devices.</p>
-<p>By using the app and creating an account, you agree to the data practices described in this policy. If you do not agree, please do not use the app.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></span><h2>Introduction and Scope</h2><span class="sec-num">01</span></div>
+<p>This policy explains which data the Hisabati Android app (com.my.book.thabit) by developer Thabit Algodai accesses, why it uses that data, and when it leaves your device. Hisabati is an accounting and ledger app for business owners and shops.</p>
+<p>By using the app you agree to this policy. If you do not agree, do not use the app.</p>
+<ul class="ticks">
+<li>We do not sell your data to anyone.</li>
+<li>The app contains no ads and no analytics or advertising-tracking tools.</li>
+<li>We do not collect your geographic location.</li>
+</ul>
 </section>
 <section class="card reveal" id="en-2">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h2>2. Information we collect</h2><span class="sec-num">02</span></div>
-<h3>2.1 Account information</h3>
-<p>When you create an account or sign in (with a Google account or with email and password), we collect your name, email address, and profile photo if you choose to add one. Sign-in and passwords are managed by Google&#x27;s Firebase Authentication service; we never see or store your password.</p>
-<h3>2.2 Your accounting data</h3>
-<p>The data you enter to run your business, such as:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h2>Data We Collect</h2><span class="sec-num">02</span></div>
+<h3>Account and subscription data</h3>
 <ul class="ticks">
-<li>Customers and suppliers: names, phone numbers, and details you enter about them.</li>
-<li>Invoices and their items, products and stock movements, expenses, categories, and currencies.</li>
-<li>Reports, images, and signatures you add in the app.</li>
+<li>When you create an account or sign in, we process your name, email address, account ID, and account status. Google Firebase Authentication processes sign-in information. If you sign in with Google, we may receive a link to your Google profile photo to display in your profile.</li>
+<li>We use plan details, subscription status and duration, and activation requests to manage subscriptions and provide support.</li>
+<li>If you choose to contact support on WhatsApp about activation, the app opens a link that may include your name, account ID, and plan details. WhatsApp is a separate service, and your message may include any information or receipts you choose to send.</li>
 </ul>
-<p>This data is stored on your device and synced to the Firebase Realtime Database linked to your account, so it can sync across your devices and be restored if you change phones.</p>
-<h3>2.3 Subscription information</h3>
-<p>If you subscribe to a plan, we store your subscription details: plan, start and end dates, subscription status, and subscription requests you send. Payment is made outside the app (for example by bank transfer); we do not collect any payment card or bank account details in the app.</p>
-<h3>2.4 Team data</h3>
-<p>If you use the team feature, we store team membership and roles, and the accounting data you share becomes visible to the team members you add yourself. You are responsible for choosing whom you invite to your team.</p>
-<h3>2.5 Device and notification data</h3>
-<p>To send notifications, manage your session, and protect your account, we store your device&#x27;s Firebase Cloud Messaging (FCM) token, a device identifier, last activity time, and login status. You may receive general news and update notifications; you can turn notifications off at any time in the app or device settings.</p>
-<h3>2.6 Contacts</h3>
-<p>The app requests the contacts permission only when you choose to import a customer or supplier from your contacts; the name and phone number you select are then saved in your accounting data. We do not upload your entire address book and do not access it in the background.</p>
-<h3>2.7 Camera and photos</h3>
-<p>The camera is used for barcode scanning and taking product or profile photos. Photos stay on your device unless you choose to sync or share them yourself (for example, a profile photo stored in the Google Firebase services linked to your account).</p>
-<h3>2.8 Backups</h3>
-<p>You can enable optional backup of your data to your own Google Drive account — the app can access only files it creates itself (limited Drive permission) — or save local backup files on your device. These backups remain fully under your control in your account and on your device.</p>
-<h3>2.9 AI assistant</h3>
-<p>The app includes an AI assistant that runs as a web page inside the app. Messages you type to the assistant are sent to the assistant service to process and generate replies. Do not send sensitive personal or financial data through the assistant. Assistant conversations are not used for advertising.</p>
-<h3>2.10 What we do not collect</h3>
+<h3>Device identifiers and notifications</h3>
 <ul class="ticks">
-<li>We do not collect your geographic location.</li>
-<li>The app contains no ads and does not use an advertising ID.</li>
-<li>We do not use third-party analytics or crash-reporting tools to track you.</li>
-<li>We do not sell or rent your data to anyone.</li>
+<li>We record a device identifier to manage devices linked to your account. It includes your Android ID, device model and manufacturer, and the serial number if available from the operating system.</li>
+<li>We use a Firebase Cloud Messaging token to deliver notifications to your device. You can manage the notification permission in Android settings.</li>
 </ul>
+<h3>Accounting records and device features</h3>
+<p>The app stores business records in a database on your device. These may include customer, supplier, and employee information, invoices, vouchers, expenses, inventory, reports, images, and signatures. Team sync is under development. If sync is enabled for an account linked to a team, the app may automatically send queued business records to Firebase Realtime Database when a connection is available, and team records are available through the feature according to the access permissions in place. These records can include information about other people; enter only information you are entitled to use for your work.</p>
+<ul class="ticks">
+<li>Contacts: when you choose to import a contact, the app reads the name and phone number of the contact you select to fill in a customer or invoice form. If saved in your records, that information may be included when you sync or back up records or share a report.</li>
+<li>Camera and photos: the camera is used for barcode scanning or to take a picture when you choose a feature that supports it, and you can select images for your records.</li>
+<li>Fingerprint: if you enable fingerprint lock, Android checks the fingerprint; Hisabati does not receive your fingerprint template.</li>
+</ul>
+<h3>Backups and exports</h3>
+<p>You can create a backup on your device or use Google Drive after connecting a Google account and allowing access to backup files the app manages. Hisabati uses the drive.file permission and saves the database backup as a file in regular Drive storage, not in a hidden app data area. Drive backups may run automatically if you enable automatic backups. Database files backed up this way are not password-encrypted by Hisabati. When you export or share a file, the app or person you choose can receive that file. Delete copies you saved outside Hisabati from their storage locations when you no longer need them.</p>
+<h3>AI assistant</h3>
+<p>The assistant is an optional feature that opens a help page within the app. The Android app does not send your accounting records to that page when it opens. When you submit a question, its text is sent to the assistant service to generate a reply and may pass through Cloudflare to OpenRouter and the model provider. The assistant page can save chat history locally. If you use voice input, it uses speech recognition available on your device. Do not enter passwords, payment details, personal information, or confidential records into the chat.</p>
 </section>
 <section class="card reveal" id="en-3">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h2>3. How we use information</h2><span class="sec-num">03</span></div>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h2>How We Use Data</h2><span class="sec-num">03</span></div>
 <ul class="ticks">
-<li>To operate your account and sync your accounting data across your devices.</li>
-<li>To manage your subscription, subscription requests, and their status.</li>
-<li>To send notifications about your account, subscription, and app updates.</li>
-<li>To provide technical support and respond to your inquiries.</li>
-<li>To protect accounts and prevent abuse and fraud.</li>
-<li>To improve the app and fix bugs.</li>
+<li>To operate your account and sign-in, manage subscriptions and activation, and provide support.</li>
+<li>To deliver notifications to your device and manage devices linked to your account.</li>
+<li>To store your accounting records, sync your team when enabled, and back up when you choose.</li>
+<li>To operate the AI assistant and answer your questions.</li>
+<li>To protect accounts, prevent abuse, and improve app stability.</li>
 </ul>
+<p>We do not use your data for advertising, and we do not sell it to anyone.</p>
 </section>
 <section class="card reveal" id="en-4">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span><h2>4. Sharing information</h2><span class="sec-num">04</span></div>
-<p>We do not sell your personal data or share it for marketing. Data is shared only in these cases:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg></span><h2>Data Sharing and Processors</h2><span class="sec-num">04</span></div>
 <ul class="ticks">
-<li>Service providers that run the app&#x27;s infrastructure: Google Firebase services (Authentication, Realtime Database, Cloud Messaging, Storage), Google Drive when you enable backup, and the AI assistant service to process your messages to it. Google&#x27;s processing of data is governed by Google&#x27;s Privacy Policy.</li>
-<li>Team members you add yourself, limited to the data you share with them.</li>
-<li>Where required by law, or to protect our rights, users&#x27; rights, and safety.</li>
+<li>Google and Firebase: for sign-in, authentication, database, and notifications; Google Drive stores backups when you choose.</li>
+<li>Your team members: if team sync is enabled, team members can access the business records made available to them.</li>
+<li>The assistant service: your questions may pass through Cloudflare to OpenRouter and the model provider to generate replies.</li>
+<li>WhatsApp: if you choose to follow up on activation or support there, your messages are processed under WhatsApp&#x27;s policy.</li>
+<li>Recipients you choose when you export a file or share a report or backup.</li>
 </ul>
-<p>Support links inside the app (such as WhatsApp, Telegram, and Messenger) open external apps governed by their own privacy policies.</p>
+<p>We may disclose data where legally required, or to protect our rights or the safety of users. Beyond the above, we do not share your data with third parties for their own purposes, and never for advertising.</p>
 </section>
 <section class="card reveal" id="en-5">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span><h2>5. App permissions</h2><span class="sec-num">05</span></div>
-<p>The app requests the following permissions, which you can grant or revoke in your device settings:</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M13 10l2 2"/></svg></span><h2>Android Permissions in Detail</h2><span class="sec-num">05</span></div>
+<p>The app requests some permissions when you choose a feature. Other permissions are for Android or Firebase components and do not show a prompt. If you deny an optional permission, the feature that needs it may not work. You can change app permissions in Android settings at any time.</p>
 <ul class="ticks">
-<li>Internet and network state: for sync, sign-in, and notifications.</li>
-<li>Notifications: for account, subscription, and update alerts.</li>
-<li>Camera: for barcode scanning and taking photos.</li>
-<li>Photos, files, and storage: for product and profile images, and backup and report (PDF) files you create or restore.</li>
-<li>Contacts: to pick a customer or supplier, only when you ask.</li>
-<li>Biometrics: for optional app lock; processing happens on your device and your biometric data never leaves it.</li>
-<li>Vibration and foreground service: for alerts and backup/sync tasks.</li>
+<li>INTERNET and ACCESS_NETWORK_STATE: internet access and checking network availability for sign-in and notifications, and for Drive, the assistant, and sync when used. Checking connectivity does not request your location.</li>
+<li>CAMERA: opens when scanning a barcode or when you choose to take a product photo. The scanner reads the code without saving a scan image; a photo you take for a feature is saved locally when chosen, and record information or a file may later be shared if you use a feature that transfers it.</li>
+<li>READ_CONTACTS: when importing a contact, the app reads the name and phone number of the contact you select to fill in the record. If you save that data, it may be included in a backup, export, or record sync depending on the features you use.</li>
+<li>WRITE_CONTACTS: the project declares this permission, but no use to add or edit the device&#x27;s contacts was identified. Saving an imported contact in Hisabati writes to the app&#x27;s records, not your address book.</li>
+<li>READ_MEDIA_IMAGES: the product photo flow on Android 13 and later requests image access before opening the file picker. The app uses the image you select; this does not trigger a gallery upload.</li>
+<li>READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE: the local backup flow uses storage read and write access on older Android versions to copy or restore the database, and the product photo flow uses read access on Android 6 to 12. These operations stay on the device unless you transfer data with another feature.</li>
+<li>MANAGE_EXTERNAL_STORAGE: the local backup and restore flow requests All files access through system settings on Android 11 and later. This is broad access used by that flow for local backup files; it is separate from Google Drive authorization.</li>
+<li>USE_BIOMETRIC and USE_FINGERPRINT: declared for app lock. Android verifies you using your device lock screen; Hisabati does not receive your fingerprint, device passcode, or unlock pattern.</li>
+<li>POST_NOTIFICATIONS and the Firebase messaging receive permission: the Android permission allows notification display, the Firebase permission allows receiving push messages, and the app also shows an in-progress backup notification. The Firebase delivery token is a separate identifier as described above.</li>
+<li>FOREGROUND_SERVICE: allows the Google Drive backup service to run with a progress notification. The database file is transferred to Drive only when you use the Drive flow, including automatic backups if you enable them.</li>
+<li>WAKE_LOCK: allows Firebase&#x27;s message delivery component to keep the processor active briefly while handling a message. The permission itself does not grant access to your files or contacts.</li>
+<li>VIBRATE: controls device vibration; it is not a permission to read personal data. No direct use was identified in the app code reviewed.</li>
 </ul>
 </section>
 <section class="card reveal" id="en-6">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h2>6. Storage and security</h2><span class="sec-num">06</span></div>
-<p>Your data is transmitted over encrypted connections (TLS) to Google Firebase services, and we apply access controls intended to limit each user&#x27;s data to their own account. You can also enable an app lock with a PIN or fingerprint to protect data on your device. However, no method of electronic transmission or storage is 100% secure, and we recommend protecting your Google account and email with a strong password and two-step verification.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><h2>Security and Data Retention</h2><span class="sec-num">06</span></div>
+<p>Data moves between the app and Google and Firebase services over encrypted connections (HTTPS). Your account data is tied to your account ID, and accessing it requires signing in to the app; use a strong password and keep your device and Google account secure.</p>
+<p>Your core accounting records are stored on your device, so protecting your device with a screen lock matters. Google Drive backups and exported files are not password-encrypted by Hisabati, so keep them in safe places and share them only with people you trust.</p>
+<p>We retain account and subscription data while your account exists; when you delete your account it is deleted as described in the deletion section. Backups and files you saved outside the app remain under your control until you delete them yourself.</p>
+<p>No system is 100% secure, but we work to protect your data and to collect only what the features you use require.</p>
 </section>
 <section class="card reveal card-danger" id="en-7">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h2>7. Retention and account deletion</h2><span class="sec-num">07</span></div>
-<p>We keep your data while your account exists and you use the app.</p>
-<p>Delete your account in the app: open Profile, choose Delete Account, and follow the steps. This deletes your sign-in account and the cloud data linked to it (user and device records) from our servers.</p>
-<p>If you cannot access the app, you can request deletion of your account and data by contacting us through the channels at the end of this policy; we will process your request after verifying your identity.</p>
-<p>Backups and files stored on your device or in your Google Drive account remain under your control and can be deleted by you at any time; uninstalling the app removes its local data.</p>
-<p>We may retain limited records for an additional period where required by law or for security and abuse-prevention purposes.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></span><h2>Account and Data Deletion</h2><span class="sec-num">07</span></div>
+<p>To start deleting your account in Hisabati, open your profile, select “Delete account,” and confirm your identity with your password or Google account. When deletion succeeds, your account record, associated device records, and associated subscription requests are deleted from the Hisabati database, and your Hisabati sign-in account is then deleted from the authentication service. This does not delete your Google account. Uninstalling the app alone does not delete your account.</p>
+<p>The Delete account button does not remove Google Drive backups or files you exported; you can remove those from the places you saved them. If your account used team sync, the button does not erase shared business records saved separately.</p>
+<p>To request deletion of your account and data outside the app, see the Delete account page (<a href="delete-account.html" dir="ltr">delete-account.html</a>) or contact us by email. We verify account ownership before carrying out the request. Once completed, we delete the account and the associated personal data we hold, including personal data in subscription, support, or team records where present, and we do not retain that personal data after completing the request. We normally complete deletion requests within 30 days of ownership verification.</p>
 </section>
 <section class="card reveal" id="en-8">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span><h2>8. Your rights</h2><span class="sec-num">08</span></div>
-<p>You have the right to access, correct, and delete your data, to export it through the app&#x27;s reports and backups, and to object to certain processing. To exercise any of these rights, contact us through the channels below and we will respond within a reasonable time.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.5 0 2.9.5 4 1.3"/><path d="m15 19 2 2 4-4"/></svg></span><h2>Your Rights and Choices</h2><span class="sec-num">08</span></div>
+<ul class="ticks">
+<li>Access and correct your data inside the app through your profile and records.</li>
+<li>Export and back up your records whenever you wish.</li>
+<li>Delete your account and data as described in the deletion section.</li>
+<li>Manage permissions and notifications in Android settings, and turn off automatic backup or team sync in app settings if you enabled them.</li>
+<li>Contact us about any privacy request; we may verify your identity before acting on data requests to protect your account.</li>
+</ul>
 </section>
 <section class="card reveal" id="en-9">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span><h2>9. Children&#x27;s privacy</h2><span class="sec-num">09</span></div>
-<p>The app is intended for business owners and adults and is not directed to children under 13 (or under the legal age in your country). We do not knowingly collect data from children; if you learn that a child has created an account, contact us to delete their data.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg></span><h2>Children&#x27;s Privacy</h2><span class="sec-num">09</span></div>
+<p>Hisabati is intended for business owners and adults, not for children under 13. We do not knowingly collect personal data from children, and if we learn that we collected a child&#x27;s data without parental consent we will delete it. If you believe a child has provided us personal data, contact us to remove it.</p>
 </section>
 <section class="card reveal" id="en-10">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h2>10. External links and services</h2><span class="sec-num">10</span></div>
-<p>The app may contain links to external services (such as WhatsApp, Telegram, Messenger, and GitHub). We do not control the privacy practices of those services and recommend reviewing their policies.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h2>External Links and Services</h2><span class="sec-num">10</span></div>
+<p>The app may open external services when you choose, such as Google, Google Drive, WhatsApp, the AI assistant page, and support links. Those services are governed by their own privacy policies, and we are not responsible for their practices, so we recommend reviewing their policies before use.</p>
 </section>
 <section class="card reveal" id="en-11">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h2>11. Changes to this policy</h2><span class="sec-num">11</span></div>
-<p>We may update this Privacy Policy from time to time. We will publish the updated version on this page with a new effective date, and where changes are material we will notify you in the app where feasible. Your continued use of the app after an update means you accept the updated policy.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h2>Changes to This Policy</h2><span class="sec-num">11</span></div>
+<p>We may update this policy when app features, legal requirements, or store requirements change. We publish the new version on this page with an updated effective date, and announce material changes in the app or by a suitable means. Continuing to use the app after an update takes effect means you accept the updated policy.</p>
 </section>
 <section class="card reveal" id="en-12">
-<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>12. Contact us</h2><span class="sec-num">12</span></div>
-<p>Developer: Thabit Algodai.</p>
-<p>For privacy questions or data deletion requests, contact us via the developer&#x27;s GitHub page: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a> or through the support channels inside the app.</p>
+<div class="card-head"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>Contact Us</h2><span class="sec-num">12</span></div>
+<p>Developer: Thabit Algodai (ثابت الذعمري).</p>
+<p>For privacy questions, to exercise your rights, or to request account deletion, contact <a href="mailto:sabet122x@gmail.com" dir="ltr">sabet122x@gmail.com</a> or use the in-app support channels. Never send your password or verification codes.</p>
+<p>Developer page on GitHub: <a href="https://github.com/thabitalgodai" dir="ltr">https://github.com/thabitalgodai</a></p>
 </section>
   </div>
 </div>
 
-<footer><nav><a href="#arabic">العربية</a><a href="#english">English</a><a href="#delete-account">حذف الحساب</a><a href="https://github.com/thabitalgodai/hisabati-privacy-policy">GitHub</a></nav>
+<footer>
+  <nav><a href="index.html#arabic">العربية</a><a href="index.html#english">English</a>
+  <a href="delete-account.html">حذف الحساب</a>
+  <a href="https://github.com/thabitalgodai/hisabati-privacy-policy">GitHub</a></nav>
   <p>© 2026 ثابت الذعمري (Thabit Algodai) — تطبيق حساباتي • <a href="https://github.com/thabitalgodai" dir="ltr">GitHub</a></p>
-  <span class="ver">تصميم الصفحة: الإصدار 4 • 16 ديسمبر 2026</span>
+  <span class="ver">تصميم الصفحة: الإصدار 5 • 16 ديسمبر 2026</span>
 </footer>
-
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
